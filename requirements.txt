@@ -1,0 +1,6 @@
+pandas
+scikit-learn
+sqlparse
+requests
+groq
+python-dotenv

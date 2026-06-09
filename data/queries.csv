@@ -1,0 +1,9 @@
+query,joins,filters,execution_ms
+SELECT * FROM orders,0,0,800
+SELECT id FROM users WHERE age > 30,0,1,120
+"SELECT o.id, u.name FROM orders o JOIN users u ON o.user_id = u.id",1,0,450
+SELECT * FROM orders WHERE status='pending' AND date > '2024-01-01',0,2,300
+SELECT * FROM orders o JOIN users u ON o.user_id = u.id WHERE status='pending',1,1,600
+SELECT * FROM orders o JOIN users u ON o.user_id=u.id JOIN products p ON o.product_id=p.id,2,0,950
+SELECT COUNT(*) FROM orders WHERE status='pending',0,1,90
+"SELECT u.name, COUNT(o.id) FROM users u JOIN orders o ON u.id=o.user_id GROUP BY u.name",1,0,520
